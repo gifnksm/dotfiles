@@ -1,2 +1,2 @@
 [misc]
-no_self_update = true
+disable = ["self_update"]
