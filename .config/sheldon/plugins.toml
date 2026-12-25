@@ -48,6 +48,7 @@ github = 'ajeetdsouza/zoxide'
 
 [plugins.skim]
 github = 'skim-rs/skim'
+use = ['shell/completion.zsh', 'shell/key-bindings.zsh']
 [plugins.skim.hooks]
 post = """
 export SKIM_TMUX=1
