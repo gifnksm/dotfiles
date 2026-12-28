@@ -19,8 +19,8 @@ cleanup-repo() {
   echo "===== $repo ====="
   (
     cd "${repo}" || return 1
-    cleanup-git || return 1
-    cleanup-cargo || return 1
+    cleanup-git || :
+    cleanup-cargo || :
   )
 }
 
