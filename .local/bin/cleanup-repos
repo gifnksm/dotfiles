@@ -1,0 +1,37 @@
+#!/usr/bin/env bash
+
+set -eu
+
+cleanup-git() {
+  git tidy && git maintenance run
+}
+
+cleanup-cargo() {
+  [[ -f Cargo.toml ]] || return 0
+  local target_dir
+  target_dir="$(cargo metadata --format-version 1 --no-deps | jq -r '.target_directory')"
+  [[ -d "${target_dir}" ]] || return 0
+  cargo clean
+}
+
+cleanup-repo() {
+  local repo="$1"
+  echo "===== $repo ====="
+  (
+    cd "${repo}" || return 1
+    cleanup-git || return 1
+    cleanup-cargo || return 1
+  )
+}
+
+main() {
+  local -a repos
+  readarray -t repos < <(souko list)
+
+  local repo
+  for repo in "${repos[@]}"; do
+    cleanup-repo "${repo}" || continue
+  done
+}
+
+main

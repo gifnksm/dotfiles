@@ -8,3 +8,5 @@ install_package_by_spec <<END
 END
 
 assert_command souko
+
+ensure_symlink_to_config_exists .local/bin/cleanup-repos
