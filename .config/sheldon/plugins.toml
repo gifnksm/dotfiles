@@ -53,6 +53,15 @@ use = ['shell/completion.zsh', 'shell/key-bindings.zsh']
 post = """
 export SKIM_TMUX=1
 export SKIM_TMUX_OPTS="center,80%"
+
+# skim invokes its fallback widget without `-w`, hiding WIDGETSTYLE from zsh-autocomplete.
+# Preserve Tab menu selection and skim's fuzzy completion.
+_skim_menu_select() {
+    builtin zle menu-select -w
+}
+zle -N _skim_menu_select
+skim_default_completion=_skim_menu_select
+bindkey '^I' skim-completion
 """
 
 [plugins.souko]
